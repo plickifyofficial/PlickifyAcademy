@@ -146,7 +146,7 @@ export default async function CheckoutPage({
             </div>
             <p className="mt-4 flex items-center gap-2 border-t border-zinc-100 pt-3 text-xs font-medium text-zinc-500">
               <i className="fa-solid fa-shield-halved text-green-600" />
-              Secure Payment · Instant Enrollment · Lifetime Course Access
+              bKash / Nagad Payment · Fast Manual Enrollment (5–30 min) · Lifetime Course Access
             </p>
           </div>
         </div>

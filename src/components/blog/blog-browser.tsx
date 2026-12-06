@@ -259,7 +259,11 @@ export function BlogBrowser({
               </select>
             </div>
 
-            {rest.length === 0 ? (
+            {/* Only show the "no articles" state when there is genuinely
+                nothing to list. When the only published post(s) are shown
+                in the featured card above, `rest` is empty but posts do
+                exist — showing "কোনো article পাওয়া যায়নি" then is wrong. */}
+            {rest.length === 0 && filtered.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-12 text-center">
                 <i className="fa-solid fa-magnifying-glass-minus text-3xl text-zinc-300" />
                 <h3 className="mt-4 text-lg font-bold text-zinc-900">

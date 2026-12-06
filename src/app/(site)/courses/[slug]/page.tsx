@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -25,8 +26,57 @@ import { renderContent, toPlainTextMd } from "@/lib/rte";
 import type { Lesson, Announcement, LiveClass } from "@/lib/types";
 import { CourseUserSection } from "@/components/courses/course-user-section";
 
-export const metadata = { title: "Course" };
+const APP_URL =
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://www.plickifyacademy.com";
+
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const supabase = createAdminClient();
+  const { data: course } = await supabase
+    .from("courses")
+    .select("title, slug, description, subtitle, cover_image")
+    .eq("slug", slug)
+    .eq("is_published", true)
+    .single();
+
+  if (!course) {
+    return { title: "Course not found" };
+  }
+
+  // Unique title per course (the root layout appends "| Plickify Academy").
+  const description = course.description
+    ? toPlainTextMd(course.description).replace(/\s+/g, " ").trim().slice(0, 160)
+    : course.subtitle?.trim() ||
+      `Learn ${course.title} at Plickify Academy.`;
+
+  return {
+    title: course.title,
+    description,
+    alternates: { canonical: `/courses/${course.slug}` },
+    openGraph: {
+      title: course.title,
+      description,
+      url: `/courses/${course.slug}`,
+      siteName: "Plickify Academy",
+      images: course.cover_image
+        ? [{ url: course.cover_image, alt: course.title }]
+        : undefined,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: course.title,
+      description,
+      images: course.cover_image ? [course.cover_image] : undefined,
+    },
+  };
+}
 
 export async function generateStaticParams() {
   const supabase = createAdminClient();
@@ -74,7 +124,7 @@ export default async function CourseDetailPage({
   const [
     { data: sections },
     { data: topics },
-    { data: studentsRaw },
+    { count: enrollmentCount },
     { data: instructor },
     { data: reviewsRaw },
     { data: qnaRaw },
@@ -91,7 +141,8 @@ export default async function CourseDetailPage({
     supabase.from("live_classes").select("*").eq("course_id", course.id).order("scheduled_at", { ascending: true }),
   ]);
 
-  const studentsCount = studentsRaw?.length ?? 0;
+  // head: true returns no rows, so the real count comes from `count`.
+  const studentsCount = enrollmentCount ?? 0;
 
   const topicsBySection: Record<string, Lesson[]> = {};
   for (const topic of topics ?? []) {
@@ -170,6 +221,14 @@ export default async function CourseDetailPage({
         ? course.price * 2
         : 0;
 
+  // Discount shown on every price display is computed from the actual
+  // prices, never from the global template label (which said "50% OFF"
+  // on every course, including the 30% OFF ones).
+  const discountPct =
+    course.price > 0 && originalPrice > course.price
+      ? Math.round((1 - course.price / originalPrice) * 100)
+      : 0;
+
   const courseHeroExcerpt = course.description
     ? toPlainTextMd(course.description).slice(0, 200)
     : "";
@@ -177,6 +236,37 @@ export default async function CourseDetailPage({
     course.description?.trim() || content.description || "";
   const instructorImage =
     content.instructorImage || instructor?.avatar_url || null;
+
+  const courseJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: course.title,
+    description: courseHeroExcerpt || course.title,
+    url: `${APP_URL}/courses/${course.slug}`,
+    image: course.cover_image || undefined,
+    provider: {
+      "@type": "Organization",
+      name: "Plickify Academy",
+      url: APP_URL,
+    },
+    // Only real reviews from the database; omitted entirely when there are none.
+    ...(reviews.length > 0 && avg > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(avg.toFixed(1)),
+            reviewCount: reviews.length,
+          },
+        }
+      : {}),
+    offers: {
+      "@type": "Offer",
+      price: course.price,
+      priceCurrency: "BDT",
+      availability: "https://schema.org/InStock",
+      url: `${APP_URL}/courses/${course.slug}`,
+    },
+  };
 
   const sectionTitle = (icon: string, title: string) => (
     <div className="flex items-center gap-3">
@@ -189,6 +279,10 @@ export default async function CourseDetailPage({
 
   return (
     <main className="flex-1 pb-24 lg:pb-0">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
       {/* 1. HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-purple-800 pb-16 pt-10 text-white sm:pt-14">
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand-500/30 blur-3xl" />
@@ -242,9 +336,11 @@ export default async function CourseDetailPage({
                 <span className="flex items-center gap-2">
                   <i className="fa-solid fa-clock text-white/60" /> {durationText}
                 </span>
-                <span className="flex items-center gap-2">
-                  <i className="fa-solid fa-user-group text-white/60" /> {studentsCount}+ students
-                </span>
+                {studentsCount > 0 && (
+                  <span className="flex items-center gap-2">
+                    <i className="fa-solid fa-user-group text-white/60" /> {studentsCount}+ students
+                  </span>
+                )}
                 <span className="flex items-center gap-2">
                   <i className="fa-solid fa-certificate text-white/60" /> Certificate
                 </span>
@@ -259,7 +355,6 @@ export default async function CourseDetailPage({
                 coursePrice={course.price}
                 originalPrice={originalPrice}
                 allTopicIds={allTopicIds}
-                discountLabel={content.discountLabel}
                 pricingNote={content.pricingNote}
                 secureText={content.secureText}
                 coverImage={course.cover_image}
@@ -523,9 +618,6 @@ export default async function CourseDetailPage({
             <span className="absolute -bottom-20 left-10 h-72 w-72 rounded-full bg-purple-400/20 blur-3xl" />
 
             <div className="relative">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-200">
-                Limited Time Offer
-              </p>
               <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-extrabold text-white sm:text-4xl">
                 Enroll in {course.title} today
               </h2>
@@ -539,6 +631,11 @@ export default async function CourseDetailPage({
                 <span className="text-5xl font-extrabold text-white">
                   {formatPrice(course.price)}
                 </span>
+                {discountPct > 0 && (
+                  <span className="rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-amber-950">
+                    {discountPct}% OFF
+                  </span>
+                )}
               </div>
               <p className="mt-2 text-sm text-brand-100">{content.pricingNote}</p>
 
@@ -605,6 +702,11 @@ export default async function CourseDetailPage({
               {course.price > 0 && originalPrice > course.price && (
                 <span className="text-sm text-zinc-400 line-through">
                   {formatPrice(originalPrice)}
+                </span>
+              )}
+              {discountPct > 0 && (
+                <span className="rounded bg-red-600/10 px-1.5 py-0.5 text-[11px] font-bold text-red-600">
+                  {discountPct}% OFF
                 </span>
               )}
             </div>
