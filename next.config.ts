@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Canonical URLs have no trailing slash: /admin and /dashboard are the
+  // canonical addresses; /admin/ and /dashboard/ must not become separate pages.
+  trailingSlash: false,
   images: {
     remotePatterns: [
       {
