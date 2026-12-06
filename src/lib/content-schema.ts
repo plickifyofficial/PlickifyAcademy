@@ -1939,6 +1939,9 @@ export const courseContentFields: FieldDef[] = [
 
 export const courseListDefaults = {
   showFeatured: true,
+  studentsPlaceholder: 150,
+  resourcesPlaceholder: 50,
+  ratingPlaceholder: 4.8,
 };
 export type CourseListContent = typeof courseListDefaults;
 
@@ -1951,9 +1954,14 @@ export const pageSections: SectionDef[] = [
   {
     key: "page.courses",
     title: "Courses Listing Page",
-    description: "Control featured section on /courses",
+    description: "Control featured section and the stats shown on /courses. The placeholder numbers show while the real counts are still 0; real counts take over automatically.",
     defaults: courseListDefaults,
-    fields: [{ kind: "boolean", key: "showFeatured", label: "Show Featured Course" }],
+    fields: [
+      { kind: "boolean", key: "showFeatured", label: "Show Featured Course" },
+      { kind: "number", key: "studentsPlaceholder", label: "Students (shown while real count is 0)", hint: "Example: 150 shows as 150+" },
+      { kind: "number", key: "resourcesPlaceholder", label: "Premium Resources (shown while real count is 0)", hint: "Example: 50 shows as 50+" },
+      { kind: "number", key: "ratingPlaceholder", label: "Average Rating (shown while no real review exists)", hint: "Example: 4.8 shows as 4.8/5" },
+    ],
   },
   {
     key: "page.products",
