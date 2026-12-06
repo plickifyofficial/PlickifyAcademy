@@ -449,6 +449,10 @@ export function CoursesBrowser({
     [initialCourses],
   );
 
+  const featuredDiscount = featured
+    ? discountPercent(featured.price, featured.original_price)
+    : 0;
+
   const shown = filtered.slice(0, visible);
   const hasActiveFilters =
     query || cats.length > 0 || levels.length > 0 || types.length > 0 || price || ratingMin !== null;
@@ -652,17 +656,22 @@ export function CoursesBrowser({
           </div>
         </div>
 
-        {/* Stats */}
+        {/* Stats — only real counts are shown; the rating tile is hidden
+            until at least one real review exists (never a placeholder rating). */}
         <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
           {[
             { icon: "fa-solid fa-book-open", value: `${stats.courses}+`, label: "Expert Courses" },
-            { icon: "fa-solid fa-users", value: `${stats.students}+`, label: "Students" },
+            ...(stats.students > 0
+              ? [{ icon: "fa-solid fa-users", value: `${stats.students}+`, label: "Students" }]
+              : []),
             { icon: "fa-solid fa-gem", value: `${stats.resources}+`, label: "Premium Resources" },
-            {
-              icon: "fa-solid fa-star",
-              value: stats.rating > 0 ? `${stats.rating.toFixed(1)}/5` : "4.9/5",
-              label: "Average Rating",
-            },
+            ...(stats.rating > 0
+              ? [{
+                  icon: "fa-solid fa-star",
+                  value: `${stats.rating.toFixed(1)}/5`,
+                  label: "Average Rating",
+                }]
+              : []),
           ].map((s) => (
             <div
               key={s.label}
@@ -737,6 +746,11 @@ export function CoursesBrowser({
                   {featured.original_price > featured.price && (
                     <span className="text-lg text-white/60 line-through">
                       {formatPrice(featured.original_price)}
+                    </span>
+                  )}
+                  {featuredDiscount > 0 && (
+                    <span className="rounded-full bg-red-500 px-3 py-1 text-xs font-bold text-white">
+                      {featuredDiscount}% OFF
                     </span>
                   )}
                   <Link

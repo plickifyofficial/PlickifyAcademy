@@ -15,7 +15,6 @@ interface CourseUserSectionProps {
   coursePrice: number;
   originalPrice: number;
   allTopicIds: string[];
-  discountLabel: string;
   pricingNote: string;
   secureText: string;
   coverImage: string | null;
@@ -30,7 +29,6 @@ export function CourseUserSection({
   coursePrice,
   originalPrice,
   allTopicIds,
-  discountLabel,
   pricingNote,
   secureText,
   coverImage,
@@ -102,6 +100,13 @@ export function CourseUserSection({
   const progressPct = allTopicIds.length > 0 ? Math.round((completedCount / allTopicIds.length) * 100) : 0;
   const canAccess = isEnrolled;
 
+  // % OFF is computed from the real prices. The old code showed the global
+  // template label "50% OFF" on every course, including the 30% OFF ones.
+  const discountPct =
+    coursePrice > 0 && originalPrice > coursePrice
+      ? Math.round((1 - coursePrice / originalPrice) * 100)
+      : 0;
+
   const resumeTopicId = lastLessonId ?? null;
 
   return (
@@ -115,7 +120,7 @@ export function CourseUserSection({
         />
         {coursePrice > 0 && originalPrice > coursePrice && (
           <span className="absolute right-3 top-3 rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-amber-950 shadow">
-            {discountLabel}
+            {discountPct}% OFF
           </span>
         )}
       </div>
@@ -192,6 +197,34 @@ export function CourseUserSection({
         <p className="mt-5 flex items-center justify-center gap-2 border-t border-zinc-100 pt-4 text-xs font-medium text-zinc-500">
           <i className="fa-solid fa-shield-halved text-green-600" />
           {secureText}
+        </p>
+
+        <div className="mt-4 rounded-xl bg-zinc-50 p-4">
+          <p className="text-xs font-bold uppercase tracking-wide text-zinc-500">
+            How to enroll
+          </p>
+          <ol className="mt-2 space-y-1.5 text-xs leading-relaxed text-zinc-600">
+            <li className="flex gap-2">
+              <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[10px] font-bold text-white">1</span>
+              Pay via bKash / Nagad
+            </li>
+            <li className="flex gap-2">
+              <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[10px] font-bold text-white">2</span>
+              Submit your TrxID on the checkout page
+            </li>
+            <li className="flex gap-2">
+              <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[10px] font-bold text-white">3</span>
+              Our team verifies and gives you access within 5–30 min
+            </li>
+          </ol>
+        </div>
+
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-zinc-400">
+          7-day money-back guarantee — full refund only if no lesson is
+          completed within 7 days.{" "}
+          <Link href="/refund" className="font-semibold text-brand-600 underline">
+            Full refund terms
+          </Link>
         </p>
       </div>
     </div>
