@@ -47,10 +47,10 @@ export const navLinks = [
 ];
 
 export const siteStats: Stat[] = [
-  { icon: "fa-solid fa-user-group", value: "500+", label: "Happy Students" },
+  { icon: "fa-solid fa-user-group", value: "150+", label: "Happy Students" },
   { icon: "fa-solid fa-book-open", value: "50+", label: "Premium Resources" },
   { icon: "fa-solid fa-play", value: "10+", label: "Expert Courses" },
-  { icon: "fa-solid fa-trophy", value: "95%", label: "Satisfaction Rate" },
+  { icon: "fa-solid fa-trophy", value: "92%", label: "Satisfaction Rate" },
 ];
 
 export const aiTools: AiTool[] = [

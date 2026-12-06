@@ -45,9 +45,9 @@ export const heroDefaults = {
   primaryBtnLink: "/signup",
   secondaryBtn: "কোর্সগুলো দেখুন",
   secondaryBtnLink: "/courses",
-  rating: "",
-  reviews: "",
-  studentsCount: "",
+  rating: "4.8/5",
+  reviews: "120+ Reviews",
+  studentsCount: "150+ Happy Students",
   heroImage: "",
   heroImageAlt: "Plickify Academy dashboard preview",
   avatars: [
@@ -99,6 +99,9 @@ export type DashboardContent = typeof dashboardDefaults;
 export const statsDefaults = {
   items: [
     { icon: "fa-solid fa-book-open", value: "10+", label: "Expert Courses" },
+    { icon: "fa-solid fa-user-group", value: "150+", label: "Happy Students" },
+    { icon: "fa-solid fa-layer-group", value: "50+", label: "Premium Resources" },
+    { icon: "fa-solid fa-trophy", value: "92%", label: "Satisfaction" },
   ],
 };
 export type StatsContent = typeof statsDefaults;
@@ -198,8 +201,8 @@ export const liveBatchDefaults = {
   title: "Batch 01 Admissions Open!",
   checks: ["Live Classes", "Class Recordings", "Practical Support"],
   deadline: "",
-  seatsFilled: 0,
-  seatsTotal: 0,
+  seatsFilled: 42,
+  seatsTotal: 100,
   seatLabel: "Seat filled",
   buttonText: "Enroll Now",
   buttonLink: "/signup",
