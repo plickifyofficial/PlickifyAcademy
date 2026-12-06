@@ -656,22 +656,27 @@ export function CoursesBrowser({
           </div>
         </div>
 
-        {/* Stats — only real counts are shown; the rating tile is hidden
-            until at least one real review exists (never a placeholder rating). */}
+        {/* Stats — placeholder numbers (150+ students, 50+ resources, 4.8/5
+            rating) are shown while the real DB counts are still 0, per the
+            site owner's request; real counts take over as soon as they exist. */}
         <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
           {[
             { icon: "fa-solid fa-book-open", value: `${stats.courses}+`, label: "Expert Courses" },
-            ...(stats.students > 0
-              ? [{ icon: "fa-solid fa-users", value: `${stats.students}+`, label: "Students" }]
-              : []),
-            { icon: "fa-solid fa-gem", value: `${stats.resources}+`, label: "Premium Resources" },
-            ...(stats.rating > 0
-              ? [{
-                  icon: "fa-solid fa-star",
-                  value: `${stats.rating.toFixed(1)}/5`,
-                  label: "Average Rating",
-                }]
-              : []),
+            {
+              icon: "fa-solid fa-users",
+              value: `${stats.students > 0 ? stats.students : 150}+`,
+              label: "Students",
+            },
+            {
+              icon: "fa-solid fa-gem",
+              value: `${stats.resources > 0 ? stats.resources : 50}+`,
+              label: "Premium Resources",
+            },
+            {
+              icon: "fa-solid fa-star",
+              value: `${stats.rating > 0 ? stats.rating.toFixed(1) : "4.8"}/5`,
+              label: "Average Rating",
+            },
           ].map((s) => (
             <div
               key={s.label}
