@@ -44,8 +44,8 @@ const SORT_OPTIONS = [
 const WHY_FEATURES = [
   {
     icon: "fa-solid fa-bolt",
-    title: "Instant Access",
-    text: "Payment complete করার পর সঙ্গে সঙ্গে download।",
+    title: "Download Access",
+    text: "Payment verify হওয়ার পর download পাবেন।",
   },
   {
     icon: "fa-solid fa-briefcase",
@@ -78,7 +78,7 @@ const HOW_STEPS = [
   {
     num: "03",
     title: "Download",
-    text: "Payment-এর পর instant download করুন।",
+    text: "Payment verify হওয়ার পর download করুন।",
   },
   {
     num: "04",
@@ -120,11 +120,11 @@ const REVIEWS = [
 const FAQS = [
   {
     q: "Payment করার পর product কিভাবে পাবো?",
-    a: "Payment সফল হওয়ার সঙ্গে সঙ্গে আপনার কাছে product-এর download link পাঠিয়ে দেওয়া হবে এবং আপনি My Digital Products সেকশন থেকে যেকোনো সময় download করতে পারবেন।",
+    a: "Payment ও TrxID জমা দেওয়ার পর আমাদের team verify করে আপনার account-এ download unlock করে দেবে। তারপর My Digital Products সেকশন থেকে যেকোনো সময় download করতে পারবেন।",
   },
   {
-    q: "Product কি instant download করা যাবে?",
-    a: "হ্যাঁ। Payment complete হওয়ার পরপরই instant download করার সুবিধা আছে। কোনো অপেক্ষা করতে হবে না।",
+    q: "Product কখন download করতে পারবো?",
+    a: "Payment verify হওয়ার পর আপনার account-এ download unlock হবে। তারপর My Digital Products সেকশন থেকে যেকোনো সময় download করতে পারবেন।",
   },
   {
     q: "একবার কিনলে lifetime access থাকবে?",
@@ -148,7 +148,7 @@ const FAQS = [
   },
   {
     q: "Refund policy কী?",
-    a: "যেহেতু digital product instant download করা যায়, তাই সাধারণত refund দেওয়া হয় না। তবে কোনো technical problem থাকলে আমরা exchange বা সম্পূর্ণ refund দিয়ে থাকি।",
+    a: "যেহেতু digital product download করার পর ফেরত নেওয়া যায় না, তাই সাধারণত refund দেওয়া হয় না। তবে কোনো technical problem থাকলে আমরা exchange বা সম্পূর্ণ refund দিয়ে থাকি।",
   },
 ];
 
@@ -169,6 +169,24 @@ function badgeOf(p: Product): string | null {
   const d = discountPercent(p);
   if (d >= 30) return `${d}% OFF`;
   return p.tag || null;
+}
+
+// True when every stocked variant is sold out (or the product itself has
+// stock 0). Products with no stock info (null/empty) are treated as
+// available, matching the detail page behaviour.
+function isProductOutOfStock(p: Product): boolean {
+  const rawVariants = (p.variants as unknown as { price: number; stock_quantity?: string | number | null }[] | null) ?? [];
+  if (Array.isArray(rawVariants) && rawVariants.length > 0) {
+    const hasUnlimited = rawVariants.some((v) => v.stock_quantity === "" || v.stock_quantity == null);
+    if (hasUnlimited) return false;
+    const stocks = rawVariants
+      .map((v) => v.stock_quantity)
+      .map((s) => (s === "" || s == null ? null : Number(s)))
+      .filter((s): s is number => s != null && Number.isFinite(s));
+    return stocks.length > 0 && stocks.every((s) => s <= 0);
+  }
+  const sq = (p as { stock_quantity?: number | null | string }).stock_quantity;
+  return sq != null && sq !== "" && Number(sq) <= 0;
 }
 
 function categoryOf(p: Product): string {
@@ -307,17 +325,7 @@ function ProductCard({
   const badge = badgeOf(p);
   const rawVariants = (p.variants as unknown as { price: number; stock_quantity?: string | number | null }[] | null) ?? [];
   const hasVariants = Array.isArray(rawVariants) && rawVariants.length > 0;
-  let isOutOfStock = false;
-  if (hasVariants) {
-    const hasUnlimited = rawVariants.some((v) => v.stock_quantity === "" || v.stock_quantity == null);
-    const stocks = rawVariants.map((v) => v.stock_quantity).map((s) => (s === "" || s == null ? null : Number(s))).filter((s): s is number => s != null && Number.isFinite(s));
-    const hasPositive = stocks.some((s) => s > 0);
-    const allZero = stocks.length > 0 && stocks.every((s) => s <= 0);
-    isOutOfStock = !hasUnlimited && !hasPositive && allZero;
-  } else {
-    const sq = (p as { stock_quantity?: number | null | string }).stock_quantity;
-    isOutOfStock = sq != null && sq !== "" && Number(sq) <= 0;
-  }
+  const isOutOfStock = isProductOutOfStock(p);
   const variants = rawVariants as unknown as { price: number }[] | null;
   let displayPrice = formatPrice(p.price);
   let displayOldPrice: string | null = p.old_price > p.price ? formatPrice(p.old_price) : null;
@@ -657,22 +665,28 @@ export function ProductsBrowser({
       {/* Stats */}
       <section className="px-4 pb-6 sm:px-6">
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4">
+          {/* Stats — only real counts are shown; the rating tile is hidden
+              until at least one real review exists (never a placeholder
+              rating), and downloads are hidden while the count is 0. */}
           {[
             { icon: "fa-solid fa-box", value: `${products.length}+`, label: "Premium Resources" },
-            {
-              icon: "fa-solid fa-download",
-              value:
-                totalDownloads >= 1000
-                  ? `${(totalDownloads / 1000).toFixed(totalDownloads >= 10000 ? 0 : 1)}k+`
-                  : `${totalDownloads}+`,
-              label: "Downloads",
-            },
-            {
-              icon: "fa-solid fa-star",
-              value: avgRating > 0 ? `${avgRating.toFixed(1)}/5` : "4.9/5",
-              label: "Average Rating",
-            },
-            { icon: "fa-solid fa-bolt", value: "100%", label: "Instant Access" },
+            ...(totalDownloads > 0
+              ? [{
+                  icon: "fa-solid fa-download",
+                  value:
+                    totalDownloads >= 1000
+                      ? `${(totalDownloads / 1000).toFixed(totalDownloads >= 10000 ? 0 : 1)}k+`
+                      : `${totalDownloads}+`,
+                  label: "Downloads",
+                }]
+              : []),
+            ...(avgRating > 0
+              ? [{
+                  icon: "fa-solid fa-star",
+                  value: `${avgRating.toFixed(1)}/5`,
+                  label: "Average Rating",
+                }]
+              : []),
           ].map((s) => (
             <div
               key={s.label}
@@ -745,12 +759,18 @@ export function ProductsBrowser({
                   )}
                 </div>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <button
-                    onClick={() => setQuickView(featured)}
-                    className="rounded-full bg-brand-600 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
-                  >
-                    Buy Now
-                  </button>
+                  {isProductOutOfStock(featured) ? (
+                    <span className="rounded-full bg-zinc-100 px-8 py-3 text-sm font-semibold text-zinc-500">
+                      Out of Stock
+                    </span>
+                  ) : (
+                    <button
+                      onClick={() => setQuickView(featured)}
+                      className="rounded-full bg-brand-600 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    >
+                      Buy Now
+                    </button>
+                  )}
                   <Link
                     href={`/digital-products/${featured.slug}`}
                     className="rounded-full border border-zinc-200 bg-white px-8 py-3 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand-300 hover:text-brand-600"
@@ -1379,12 +1399,18 @@ export function ProductsBrowser({
                   >
                     Details
                   </Link>
-                  <Link
-                    href={`/checkout/product/${quickView.slug}`}
-                    className="rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
-                  >
-                    Buy Now
-                  </Link>
+                  {isProductOutOfStock(quickView) ? (
+                    <span className="rounded-full bg-zinc-100 px-6 py-3 text-sm font-semibold text-zinc-500">
+                      Out of Stock
+                    </span>
+                  ) : (
+                    <Link
+                      href={`/checkout/product/${quickView.slug}`}
+                      className="rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    >
+                      Buy Now
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>

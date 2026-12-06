@@ -49,7 +49,9 @@ export function Footer({
               {content.about}
             </p>
             <div className="mt-6 flex gap-3">
-              {content.socials.map((s) => (
+              {content.socials
+                .filter((s) => s.href && s.href !== "#")
+                .map((s) => (
                 <a
                   key={s.icon}
                   href={s.href}
