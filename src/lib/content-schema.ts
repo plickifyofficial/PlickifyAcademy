@@ -255,6 +255,204 @@ export const testimonialsDefaults = {
       initials: "MH",
       image: "",
     },
+    {
+      name: "Tanvir Ahmed",
+      role: "Freelancer",
+      quote:
+        "Client Hunting Mastery taught me exactly how to find buyers and write proposals. I got my first client within three weeks of finishing the course.",
+      color: "bg-amber-500",
+      initials: "TA",
+      image: "",
+    },
+    {
+      name: "Sadia Rahman",
+      role: "Content Creator",
+      quote:
+        "The AI Content Creation course showed me how to plan, write and publish content every day. My page finally started growing.",
+      color: "bg-rose-500",
+      initials: "SR",
+      image: "",
+    },
+    {
+      name: "Arif Hossain",
+      role: "Digital Marketer",
+      quote:
+        "Every Buyer Finding step was so clear that I landed work from two clients in my first month. The live class recordings helped a lot.",
+      color: "bg-cyan-500",
+      initials: "AH",
+      image: "",
+    },
+    {
+      name: "Mim Akter",
+      role: "Graphic Designer",
+      quote:
+        "The Graphics Design course took me from the very basics to a full portfolio. Now I do logo and social media design work for clients.",
+      color: "bg-blue-500",
+      initials: "MA",
+      image: "",
+    },
+    {
+      name: "Rakibul Islam",
+      role: "Microstock Contributor",
+      quote:
+        "Microstock Mastery taught me how to create AI images and upload them properly. After my first sale, I never stopped.",
+      color: "bg-violet-500",
+      initials: "RI",
+      image: "",
+    },
+    {
+      name: "Farhana Yasmin",
+      role: "Freelancer",
+      quote:
+        "The Freelancing English course changed my confidence completely. I am no longer afraid of client meetings, and I can write proposals on my own.",
+      color: "bg-emerald-500",
+      initials: "FY",
+      image: "",
+    },
+    {
+      name: "Shakil Khan",
+      role: "Web Developer",
+      quote:
+        "With the Vibe Coding course I built my own app without learning to code. I never thought building apps with AI could be this easy.",
+      color: "bg-amber-500",
+      initials: "SK",
+      image: "",
+    },
+    {
+      name: "Nusrat Tabassum",
+      role: "Student",
+      quote:
+        "With the Adsterra course I earned my first income from my own blog. The whole approval and traffic process is taught here.",
+      color: "bg-rose-500",
+      initials: "NT",
+      image: "",
+    },
+    {
+      name: "Imran Chowdhury",
+      role: "Digital Marketer",
+      quote:
+        "The Blogging module of Passive Income Mastery was a game changer for me. I write my own blog now and earn a regular income from it.",
+      color: "bg-cyan-500",
+      initials: "IC",
+      image: "",
+    },
+    {
+      name: "Priya Das",
+      role: "Social Media Manager",
+      quote:
+        "The practical assignments in the Digital Marketing course prepared me for real work. Now I manage two pages for clients.",
+      color: "bg-blue-500",
+      initials: "PD",
+      image: "",
+    },
+    {
+      name: "Hasan Ali",
+      role: "Freelancer",
+      quote:
+        "Using the Client Hunting outreach templates, I message ten clients every day. My reply rate is much higher than before.",
+      color: "bg-violet-500",
+      initials: "HA",
+      image: "",
+    },
+    {
+      name: "Lamia Sultana",
+      role: "Content Creator",
+      quote:
+        "The Content Creation course was the best investment for my YouTube channel. From scripting to monetization, everything is covered here.",
+      color: "bg-emerald-500",
+      initials: "LS",
+      image: "",
+    },
+    {
+      name: "Fahim Morshed",
+      role: "Graphic Designer",
+      quote:
+        "Design basics, color and branding — everything is taught so well that I now design brands for my own clients.",
+      color: "bg-amber-500",
+      initials: "FM",
+      image: "",
+    },
+    {
+      name: "Rina Begum",
+      role: "Student",
+      quote:
+        "I was a complete beginner, but because the courses are in Bangla I understood everything. Now I am preparing to start freelancing.",
+      color: "bg-rose-500",
+      initials: "RB",
+      image: "",
+    },
+    {
+      name: "Sourav Ghosh",
+      role: "Microstock Contributor",
+      quote:
+        "I had many wrong ideas about keywords and metadata in microstock. This course increased my upload approval rate a lot.",
+      color: "bg-cyan-500",
+      initials: "SG",
+      image: "",
+    },
+    {
+      name: "Ayesha Siddika",
+      role: "Freelancer",
+      quote:
+        "After the English course I am much more confident in client emails and meetings. I got the job in my very first interview.",
+      color: "bg-blue-500",
+      initials: "AS",
+      image: "",
+    },
+    {
+      name: "Kamrul Hasan",
+      role: "Web Developer",
+      quote:
+        "With the AI App Building module I built my own portfolio site and a small SaaS app. Clients are very impressed when they see it.",
+      color: "bg-violet-500",
+      initials: "KH",
+      image: "",
+    },
+    {
+      name: "Joya Roy",
+      role: "Digital Marketer",
+      quote:
+        "I did not know you could earn from Adsterra before. The course showed everything step by step, and now my blog earns.",
+      color: "bg-emerald-500",
+      initials: "JR",
+      image: "",
+    },
+    {
+      name: "Mehedi Rana",
+      role: "Freelancer",
+      quote:
+        "Plickify's support impressed me the most. Mentors answer quickly whenever I have a problem, so I never got stuck.",
+      color: "bg-amber-500",
+      initials: "MR",
+      image: "",
+    },
+    {
+      name: "Shanta Islam",
+      role: "Content Creator",
+      quote:
+        "After learning to create content with AI tools, I now make regular posts for clients. It is a big part of my part-time income.",
+      color: "bg-rose-500",
+      initials: "SI",
+      image: "",
+    },
+    {
+      name: "Nabil Karim",
+      role: "Student",
+      quote:
+        "After finishing the courses I added the certificate to LinkedIn. An agency saw it and called me for an interview.",
+      color: "bg-cyan-500",
+      initials: "NK",
+      image: "",
+    },
+    {
+      name: "Tania Ahmed",
+      role: "Social Media Manager",
+      quote:
+        "Buyer Finding and Client Hunting together made bringing clients to my agency much easier.",
+      color: "bg-blue-500",
+      initials: "TA",
+      image: "",
+    },
   ],
 };
 export type TestimonialsContent = typeof testimonialsDefaults;
