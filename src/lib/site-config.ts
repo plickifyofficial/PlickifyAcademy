@@ -102,7 +102,7 @@ export const featuredCourse = {
   description:
     "A complete practical course to build smart income with AI.",
   features: [
-    "40+ Video Lessons",
+    "Practical Lessons",
     "Live Classes",
     "Weekly Q&A",
     "Practical Assignments",
@@ -112,8 +112,6 @@ export const featuredCourse = {
   info: [
     { icon: "fa-solid fa-signal", label: "Level", value: "Beginner to Advanced" },
     { icon: "fa-solid fa-language", label: "Language", value: "Bengali" },
-    { icon: "fa-solid fa-user-group", label: "Students", value: "500+ Enrolled" },
-    { icon: "fa-solid fa-clock", label: "Duration", value: "10+ Hours" },
     { icon: "fa-solid fa-certificate", label: "Certificate", value: "Yes, Verifiable" },
   ],
 };
@@ -147,9 +145,9 @@ export const learningSteps = [
 export const liveBatch = {
   title: "Batch 01 Admissions Open!",
   checks: ["Live Classes", "Class Recordings", "Practical Support"],
-  deadline: new Date("2026-10-01T00:00:00+06:00").getTime(),
-  seatsFilled: 28,
-  seatsTotal: 100,
+  deadline: 0,
+  seatsFilled: 0,
+  seatsTotal: 0,
 };
 
 export const products: Product[] = [
