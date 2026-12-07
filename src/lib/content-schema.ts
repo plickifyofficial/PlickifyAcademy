@@ -45,9 +45,9 @@ export const heroDefaults = {
   primaryBtnLink: "/signup",
   secondaryBtn: "কোর্সগুলো দেখুন",
   secondaryBtnLink: "/courses",
-  rating: "4.9/5",
-  reviews: "500+ Reviews",
-  studentsCount: "500+ Happy Students",
+  rating: "4.8/5",
+  reviews: "120+ Reviews",
+  studentsCount: "150+ Happy Students",
   heroImage: "",
   heroImageAlt: "Plickify Academy dashboard preview",
   avatars: [
@@ -98,10 +98,10 @@ export type DashboardContent = typeof dashboardDefaults;
 
 export const statsDefaults = {
   items: [
-    { icon: "fa-solid fa-user-group", value: "500+", label: "Happy Students" },
-    { icon: "fa-solid fa-book-open", value: "50+", label: "Premium Resources" },
-    { icon: "fa-solid fa-play", value: "10+", label: "Expert Courses" },
-    { icon: "fa-solid fa-trophy", value: "95%", label: "Satisfaction Rate" },
+    { icon: "fa-solid fa-book-open", value: "10+", label: "Expert Courses" },
+    { icon: "fa-solid fa-user-group", value: "150+", label: "Happy Students" },
+    { icon: "fa-solid fa-layer-group", value: "50+", label: "Premium Resources" },
+    { icon: "fa-solid fa-trophy", value: "92%", label: "Satisfaction" },
   ],
 };
 export type StatsContent = typeof statsDefaults;
@@ -157,7 +157,7 @@ export const featuredDefaults = {
   featuredImage: "",
   featuredImageAlt: "Featured course cover",
   features: [
-    "40+ Video Lessons",
+    "Practical Lessons",
     "Live Classes",
     "Weekly Q&A",
     "Practical Assignments",
@@ -167,8 +167,6 @@ export const featuredDefaults = {
   info: [
     { icon: "fa-solid fa-signal", label: "Level", value: "Beginner to Advanced" },
     { icon: "fa-solid fa-language", label: "Language", value: "Bengali" },
-    { icon: "fa-solid fa-user-group", label: "Students", value: "500+ Enrolled" },
-    { icon: "fa-solid fa-clock", label: "Duration", value: "10+ Hours" },
     { icon: "fa-solid fa-certificate", label: "Certificate", value: "Yes, Verifiable" },
   ],
 };
@@ -202,8 +200,8 @@ export const liveBatchDefaults = {
   eyebrow: "Live Batch",
   title: "Batch 01 Admissions Open!",
   checks: ["Live Classes", "Class Recordings", "Practical Support"],
-  deadline: "2026-10-01T00:00:00+06:00",
-  seatsFilled: 28,
+  deadline: "",
+  seatsFilled: 42,
   seatsTotal: 100,
   seatLabel: "Seat filled",
   buttonText: "Enroll Now",
@@ -255,6 +253,204 @@ export const testimonialsDefaults = {
         "The digital marketing course changed my career. The live classes and Q&A sessions were extremely helpful.",
       color: "bg-emerald-500",
       initials: "MH",
+      image: "",
+    },
+    {
+      name: "Tanvir Ahmed",
+      role: "Freelancer",
+      quote:
+        "Client Hunting Mastery taught me exactly how to find buyers and write proposals. I got my first client within three weeks of finishing the course.",
+      color: "bg-amber-500",
+      initials: "TA",
+      image: "",
+    },
+    {
+      name: "Sadia Rahman",
+      role: "Content Creator",
+      quote:
+        "The AI Content Creation course showed me how to plan, write and publish content every day. My page finally started growing.",
+      color: "bg-rose-500",
+      initials: "SR",
+      image: "",
+    },
+    {
+      name: "Arif Hossain",
+      role: "Digital Marketer",
+      quote:
+        "Every Buyer Finding step was so clear that I landed work from two clients in my first month. The live class recordings helped a lot.",
+      color: "bg-cyan-500",
+      initials: "AH",
+      image: "",
+    },
+    {
+      name: "Mim Akter",
+      role: "Graphic Designer",
+      quote:
+        "The Graphics Design course took me from the very basics to a full portfolio. Now I do logo and social media design work for clients.",
+      color: "bg-blue-500",
+      initials: "MA",
+      image: "",
+    },
+    {
+      name: "Rakibul Islam",
+      role: "Microstock Contributor",
+      quote:
+        "Microstock Mastery taught me how to create AI images and upload them properly. After my first sale, I never stopped.",
+      color: "bg-violet-500",
+      initials: "RI",
+      image: "",
+    },
+    {
+      name: "Farhana Yasmin",
+      role: "Freelancer",
+      quote:
+        "The Freelancing English course changed my confidence completely. I am no longer afraid of client meetings, and I can write proposals on my own.",
+      color: "bg-emerald-500",
+      initials: "FY",
+      image: "",
+    },
+    {
+      name: "Shakil Khan",
+      role: "Web Developer",
+      quote:
+        "With the Vibe Coding course I built my own app without learning to code. I never thought building apps with AI could be this easy.",
+      color: "bg-amber-500",
+      initials: "SK",
+      image: "",
+    },
+    {
+      name: "Nusrat Tabassum",
+      role: "Student",
+      quote:
+        "With the Adsterra course I earned my first income from my own blog. The whole approval and traffic process is taught here.",
+      color: "bg-rose-500",
+      initials: "NT",
+      image: "",
+    },
+    {
+      name: "Imran Chowdhury",
+      role: "Digital Marketer",
+      quote:
+        "The Blogging module of Passive Income Mastery was a game changer for me. I write my own blog now and earn a regular income from it.",
+      color: "bg-cyan-500",
+      initials: "IC",
+      image: "",
+    },
+    {
+      name: "Priya Das",
+      role: "Social Media Manager",
+      quote:
+        "The practical assignments in the Digital Marketing course prepared me for real work. Now I manage two pages for clients.",
+      color: "bg-blue-500",
+      initials: "PD",
+      image: "",
+    },
+    {
+      name: "Hasan Ali",
+      role: "Freelancer",
+      quote:
+        "Using the Client Hunting outreach templates, I message ten clients every day. My reply rate is much higher than before.",
+      color: "bg-violet-500",
+      initials: "HA",
+      image: "",
+    },
+    {
+      name: "Lamia Sultana",
+      role: "Content Creator",
+      quote:
+        "The Content Creation course was the best investment for my YouTube channel. From scripting to monetization, everything is covered here.",
+      color: "bg-emerald-500",
+      initials: "LS",
+      image: "",
+    },
+    {
+      name: "Fahim Morshed",
+      role: "Graphic Designer",
+      quote:
+        "Design basics, color and branding — everything is taught so well that I now design brands for my own clients.",
+      color: "bg-amber-500",
+      initials: "FM",
+      image: "",
+    },
+    {
+      name: "Rina Begum",
+      role: "Student",
+      quote:
+        "I was a complete beginner, but because the courses are in Bangla I understood everything. Now I am preparing to start freelancing.",
+      color: "bg-rose-500",
+      initials: "RB",
+      image: "",
+    },
+    {
+      name: "Sourav Ghosh",
+      role: "Microstock Contributor",
+      quote:
+        "I had many wrong ideas about keywords and metadata in microstock. This course increased my upload approval rate a lot.",
+      color: "bg-cyan-500",
+      initials: "SG",
+      image: "",
+    },
+    {
+      name: "Ayesha Siddika",
+      role: "Freelancer",
+      quote:
+        "After the English course I am much more confident in client emails and meetings. I got the job in my very first interview.",
+      color: "bg-blue-500",
+      initials: "AS",
+      image: "",
+    },
+    {
+      name: "Kamrul Hasan",
+      role: "Web Developer",
+      quote:
+        "With the AI App Building module I built my own portfolio site and a small SaaS app. Clients are very impressed when they see it.",
+      color: "bg-violet-500",
+      initials: "KH",
+      image: "",
+    },
+    {
+      name: "Joya Roy",
+      role: "Digital Marketer",
+      quote:
+        "I did not know you could earn from Adsterra before. The course showed everything step by step, and now my blog earns.",
+      color: "bg-emerald-500",
+      initials: "JR",
+      image: "",
+    },
+    {
+      name: "Mehedi Rana",
+      role: "Freelancer",
+      quote:
+        "Plickify's support impressed me the most. Mentors answer quickly whenever I have a problem, so I never got stuck.",
+      color: "bg-amber-500",
+      initials: "MR",
+      image: "",
+    },
+    {
+      name: "Shanta Islam",
+      role: "Content Creator",
+      quote:
+        "After learning to create content with AI tools, I now make regular posts for clients. It is a big part of my part-time income.",
+      color: "bg-rose-500",
+      initials: "SI",
+      image: "",
+    },
+    {
+      name: "Nabil Karim",
+      role: "Student",
+      quote:
+        "After finishing the courses I added the certificate to LinkedIn. An agency saw it and called me for an interview.",
+      color: "bg-cyan-500",
+      initials: "NK",
+      image: "",
+    },
+    {
+      name: "Tania Ahmed",
+      role: "Social Media Manager",
+      quote:
+        "Buyer Finding and Client Hunting together made bringing clients to my agency much easier.",
+      color: "bg-blue-500",
+      initials: "TA",
       image: "",
     },
   ],
@@ -367,12 +563,12 @@ export const contactSettingsDefaults = {
     {
       label: "Enrollment",
       reply:
-        "To enroll, open any course page, press the enroll button, complete payment via bKash or Nagad and submit your TrxID. You'll be enrolled instantly.",
+        "To enroll, open any course page, press the enroll button, complete payment via bKash or Nagad and submit your TrxID. Our team verifies your payment and enrolls you within 5-30 minutes.",
     },
     {
       label: "Payment",
       reply:
-        "We accept bKash and Nagad. Send the course fee to our merchant number shown at checkout, then submit your Transaction ID (TrxID). You'll be enrolled instantly.",
+        "We accept bKash and Nagad. Send the course fee to our merchant number shown at checkout, then submit your Transaction ID (TrxID). Our team verifies it and enrolls you within 5-30 minutes.",
     },
     {
       label: "Student Support",
@@ -387,7 +583,7 @@ export const contactSettingsDefaults = {
     {
       label: "Digital Products",
       reply:
-        "After payment, digital products are unlocked instantly in your dashboard under My Products. For any issue, contact our support team.",
+        "After payment verification, digital products are unlocked in your dashboard under My Products. For any issue, contact our support team.",
     },
   ],
   supportMessage:
@@ -429,7 +625,7 @@ export type AnnouncementContent = typeof announcementDefaults;
 export const popupDefaults = {
   is_enabled: false,
   title: "🎉 Special Offer!",
-  body: "<p>Enroll in any course this week and get <strong>50% OFF</strong>. Limited time offer!</p>",
+  body: "<p>Enroll in any course this week and get <strong>50% OFF</strong>.</p>",
   image: "",
   buttonText: "Enroll Now",
   buttonLink: "/courses",
@@ -460,12 +656,7 @@ export const footerDefaults = {
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Refund Policy", href: "/refund" },
   ],
-  socials: [
-    { icon: "fa-brands fa-facebook-f", href: "#" },
-    { icon: "fa-brands fa-youtube", href: "#" },
-    { icon: "fa-brands fa-linkedin-in", href: "#" },
-    { icon: "fa-brands fa-instagram", href: "#" },
-  ],
+  socials: [] as { icon: string; href: string }[],
   newsletterTitle: "Subscribe for the latest updates",
   newsletterPlaceholder: "Your email",
   newsletterButton: "Subscribe",
@@ -488,16 +679,10 @@ export const aboutDefaults = {
   heroSecondaryLink: "/signup",
   heroVisualTitle: "Learn → Practice → Build → Earn",
   heroVisualStats: [
-    "500+ Happy Students",
     "10+ Expert Courses",
-    "50+ Premium Resources",
-    "95% Satisfaction",
   ],
   stats: [
-    { value: "500+", label: "Happy Students" },
     { value: "10+", label: "Expert Courses" },
-    { value: "50+", label: "Premium Resources" },
-    { value: "95%", label: "Student Satisfaction" },
   ],
   storyLabel: "OUR STORY",
   storyTitle: "একটি ছোট স্বপ্ন থেকে একটি বড় Learning Community",
@@ -800,13 +985,7 @@ export const contactDefaults = {
   priorityButton: "Get Support",
   priorityButtonLink: "mailto:support@plickifyacademy.com",
   socialTitle: "আমাদের সাথে Connected থাকুন",
-  socials: [
-    { icon: "fa-brands fa-facebook-f", href: "#" },
-    { icon: "fa-brands fa-instagram", href: "#" },
-    { icon: "fa-brands fa-youtube", href: "#" },
-    { icon: "fa-brands fa-linkedin-in", href: "#" },
-    { icon: "fa-brands fa-telegram", href: "#" },
-  ],
+  socials: [] as { icon: string; href: string }[],
   formTitle: "একটি মেসেজ পাঠান",
   formDesc: "নিচের form পূরণ করুন। আমাদের team আপনার সাথে যোগাযোগ করবে।",
   successTitle: "আপনার মেসেজ সফলভাবে পাঠানো হয়েছে!",
@@ -822,7 +1001,7 @@ export const contactDefaults = {
   faqItems: [
     { q: "Course সম্পর্কে কিভাবে জানতে পারবো?", a: "আমাদের Courses page-এ সব কোর্সের বিস্তারিত description, curriculum, price এবং enrollment তথ্য পাওয়া যায়।" },
     { q: "Course-এ কিভাবে ভর্তি হবো?", a: "পছন্দের course-এ ভর্তি বাটনে ক্লিক করে checkout page থেকে payment complete করলেই ভর্তি হয়ে যাবেন।" },
-    { q: "Payment করার পর access কিভাবে পাবো?", a: "Payment সফল হওয়ার সঙ্গে সঙ্গে আপনার account-এ course unlock হয়ে যাবে এবং Dashboard থেকে শুরু করতে পারবেন।" },
+    { q: "Payment করার পর access কিভাবে পাবো?", a: "Payment করার পর TrxID জমা দিন — আমাদের team ৫–৩০ মিনিটের মধ্যে verify করে আপনার account-এ course unlock করে দেবে।" },
     { q: "Digital product কেনার পর download কোথায় পাবো?", a: "Digital Products সেকশনে My Digital Products area থেকে কেনা product download করতে পারবেন।" },
     { q: "Technical সমস্যা হলে কী করবো?", a: "এই page-এর form-এ Technical Support subject নির্বাচন করে মেসেজ পাঠান, আমাদের team সাহায্য করবে।" },
     { q: "Support team-এর সাথে কিভাবে যোগাযোগ করবো?", a: "Email (hello@plickifyacademy.com) অথবা এই page-এর contact form দিয়ে যোগাযোগ করতে পারবেন।" },
@@ -1842,15 +2021,15 @@ export const refundPageDefaults: LegalPageContent = {
 
 export const coursePageDefaults = {
   highlights: [
-    { icon: "fa-solid fa-video", title: "25+ Live Classes" },
+    { icon: "fa-solid fa-video", title: "Live Classes" },
     { icon: "fa-solid fa-infinity", title: "Lifetime Access" },
     { icon: "fa-solid fa-users", title: "VIP Community" },
     { icon: "fa-solid fa-rotate", title: "Future Updates" },
     { icon: "fa-solid fa-gift", title: "Premium Resource Pack" },
   ],
-  descriptionHeading: "About AI Income Mastery 2026",
+  descriptionHeading: "About This Course",
   description:
-    "AI Income Mastery 2026 is a complete practical course on AI, Microstock, Freelancing, Content Creation, Digital Business and Vibe Coding. It is not just theory — every lesson teaches through real work, live classes and practical assignments. By the end of the course you will be able to work efficiently with AI tools, start earning from microstock and freelancing, and build AI-powered digital projects.",
+    "This is a complete practical course on AI, Microstock, Freelancing, Content Creation, Digital Business and Vibe Coding. It is not just theory — every lesson teaches through real work, live classes and practical assignments. By the end of the course you will be able to work efficiently with AI tools, start earning from microstock and freelancing, and build AI-powered digital projects.",
   whoFor: [
     { icon: "fa-solid fa-seedling", title: "Beginner", desc: "New to AI — unsure where to start" },
     { icon: "fa-solid fa-briefcase", title: "Freelancer", desc: "Want to grow your freelancing income further" },
@@ -1878,7 +2057,7 @@ export const coursePageDefaults = {
   instructorYoutube: "#",
   instructorLinkedin: "#",
   discountLabel: "50% OFF",
-  secureText: "Secure Payment · Instant Enrollment · Lifetime Course Access",
+  secureText: "bKash / Nagad Payment · Fast Manual Enrollment (5–30 min) · Lifetime Course Access",
   pricingNote: "One-time fee — no hidden charges",
   faqTitle: "Frequently Asked Questions",
   faqItems: [
@@ -1892,7 +2071,7 @@ export const coursePageDefaults = {
     { q: "What if I am a beginner?", a: "No problem at all — the course is arranged from beginner to advanced level, so even starting from zero you can become skilled." },
   ],
   ctaTitle: "Start Your AI & Digital Income Journey Today 🚀",
-  ctaSubtitle: "Seats are limited — enroll today and start your digital career.",
+  ctaSubtitle: "Enroll today and start your digital career.",
   ctaButtonText: "Enroll Now",
 };
 export type CoursePageContent = typeof coursePageDefaults;
@@ -1958,6 +2137,9 @@ export const courseContentFields: FieldDef[] = [
 
 export const courseListDefaults = {
   showFeatured: true,
+  studentsPlaceholder: 150,
+  resourcesPlaceholder: 50,
+  ratingPlaceholder: 4.8,
 };
 export type CourseListContent = typeof courseListDefaults;
 
@@ -1970,9 +2152,14 @@ export const pageSections: SectionDef[] = [
   {
     key: "page.courses",
     title: "Courses Listing Page",
-    description: "Control featured section on /courses",
+    description: "Control featured section and the stats shown on /courses. The placeholder numbers show while the real counts are still 0; real counts take over automatically.",
     defaults: courseListDefaults,
-    fields: [{ kind: "boolean", key: "showFeatured", label: "Show Featured Course" }],
+    fields: [
+      { kind: "boolean", key: "showFeatured", label: "Show Featured Course" },
+      { kind: "number", key: "studentsPlaceholder", label: "Students (shown while real count is 0)", hint: "Example: 150 shows as 150+" },
+      { kind: "number", key: "resourcesPlaceholder", label: "Premium Resources (shown while real count is 0)", hint: "Example: 50 shows as 50+" },
+      { kind: "number", key: "ratingPlaceholder", label: "Average Rating (shown while no real review exists)", hint: "Example: 4.8 shows as 4.8/5" },
+    ],
   },
   {
     key: "page.products",

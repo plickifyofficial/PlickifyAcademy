@@ -12,6 +12,13 @@ export function CourseCard({
   rating?: number;
   reviewCount?: number;
 }) {
+  // Same discount math as the catalog (courses-browser): % OFF is always
+  // computed from the real prices, never hardcoded.
+  const originalPrice = course.original_price ?? 0;
+  const discount =
+    course.price > 0 && originalPrice > course.price
+      ? Math.round((1 - course.price / originalPrice) * 100)
+      : 0;
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-shadow hover:shadow-lg">
       <Link href={`/courses/${course.slug}`} className="flex flex-1 flex-col">
@@ -55,9 +62,21 @@ export function CourseCard({
               </span>
             )}
           </div>
-          <div className="mt-4 flex items-center justify-between">
-            <span className="text-lg font-bold text-brand-600">
-              {formatPrice(course.price)}
+          <div className="mt-4 flex items-center justify-between gap-2">
+            <span className="flex flex-wrap items-center gap-2">
+              <span className="text-lg font-bold text-brand-600">
+                {formatPrice(course.price)}
+              </span>
+              {discount > 0 && (
+                <>
+                  <span className="text-sm text-zinc-400 line-through">
+                    {formatPrice(originalPrice)}
+                  </span>
+                  <span className="rounded bg-red-600/10 px-2 py-0.5 text-xs font-bold text-red-600">
+                    {discount}% OFF
+                  </span>
+                </>
+              )}
             </span>
             <span className="rounded-md bg-zinc-100 px-2 py-1 text-xs font-medium capitalize text-zinc-600">
               {course.level}

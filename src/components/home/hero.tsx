@@ -68,23 +68,27 @@ export function Hero({
                 </span>
               ))}
             </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-amber-400">
-                  <i className="fa-solid fa-star" />
-                  <i className="fa-solid fa-star" />
-                  <i className="fa-solid fa-star" />
-                  <i className="fa-solid fa-star" />
-                  <i className="fa-solid fa-star" />
-                </span>
-                <span className="text-sm font-bold text-zinc-900">
-                  {content.rating}
-                </span>
+            {content.rating ? (
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-amber-400">
+                    <i className="fa-solid fa-star" />
+                    <i className="fa-solid fa-star" />
+                    <i className="fa-solid fa-star" />
+                    <i className="fa-solid fa-star" />
+                    <i className="fa-solid fa-star" />
+                  </span>
+                  <span className="text-sm font-bold text-zinc-900">
+                    {content.rating}
+                  </span>
+                </div>
+                {content.reviews ? (
+                  <p className="mt-0.5 text-xs font-medium text-zinc-500">
+                    {content.reviews}
+                  </p>
+                ) : null}
               </div>
-              <p className="mt-0.5 text-xs font-medium text-zinc-500">
-                {content.reviews}
-              </p>
-            </div>
+            ) : null}
             {content.studentsCount ? (
               <>
                 <span

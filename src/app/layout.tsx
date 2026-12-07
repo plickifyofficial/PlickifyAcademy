@@ -51,6 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       url: APP_URL,
       siteName: settings?.site_name || "Plickify Academy",
+      locale: "en_US",
       images: settings?.og_image ? [{ url: settings.og_image }] : undefined,
       type: "website",
     },
@@ -60,9 +61,8 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: settings?.og_image ? [settings.og_image] : undefined,
     },
-    alternates: {
-      canonical: APP_URL,
-    },
+    // No site-wide canonical here: a canonical of APP_URL would tell
+    // search engines every page is the homepage. Each page sets its own.
   };
 }
 
@@ -71,9 +71,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [contactSettings, aiSettings] = await Promise.all([
+  const [contactSettings, aiSettings, settings] = await Promise.all([
     getContactSettings(),
     getAiAssistantSettings(),
+    getSiteSettings(),
   ]);
   const ai = aiSettings.is_enabled
     ? {
@@ -82,9 +83,22 @@ export default async function RootLayout({
         suggestedQuestions: aiSettings.suggestedQuestions,
       }
     : null;
+  const siteName = settings?.site_name || "Plickify Academy";
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteName,
+    url: APP_URL,
+    ...(settings?.og_image ? { logo: settings.og_image } : {}),
+  };
+
   return (
     <html lang="en" className={`${hindSiliguri.variable} h-full antialiased scroll-smooth`}>
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <ToastProvider>{children}</ToastProvider>
         <GlobalFloaters settings={contactSettings} ai={ai} />
       </body>

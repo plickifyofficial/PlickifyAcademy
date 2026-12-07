@@ -145,22 +145,30 @@ export default async function ContactPage() {
               </a>
             </div>
 
-            {/* Social */}
-            <div className="mt-8">
-              <p className="font-bold text-zinc-900">{content.socialTitle}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {(content.socials ?? []).map((s) => (
-                  <a
-                    key={s.icon}
-                    href={s.href}
-                    aria-label="Social link"
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white"
-                  >
-                    <i className={s.icon} />
-                  </a>
-                ))}
-              </div>
-            </div>
+            {/* Social — dead "#" placeholder links are hidden, not rendered */}
+            {(() => {
+              const socials = (content.socials ?? []).filter(
+                (s) => s.href && s.href !== "#",
+              );
+              if (socials.length === 0) return null;
+              return (
+                <div className="mt-8">
+                  <p className="font-bold text-zinc-900">{content.socialTitle}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {socials.map((s) => (
+                      <a
+                        key={s.icon}
+                        href={s.href}
+                        aria-label="Social link"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white"
+                      >
+                        <i className={s.icon} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
           </div>
 
           {/* Right form */}

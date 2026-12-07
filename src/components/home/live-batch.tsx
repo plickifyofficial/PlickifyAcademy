@@ -55,22 +55,24 @@ export function LiveBatch({
           </div>
 
           <div className="flex flex-col items-center gap-6 lg:items-end">
-            {!isNaN(target) && <Countdown target={target} />}
+            {!isNaN(target) && target > Date.now() && <Countdown target={target} />}
 
-            <div className="w-full max-w-sm">
-              <div className="mb-2 flex justify-between text-xs font-medium text-white/90">
-                <span>{content.seatLabel}</span>
-                <span>
-                  {seatsFilled} / {seatsTotal}
-                </span>
+            {seatsTotal > 0 && (
+              <div className="w-full max-w-sm">
+                <div className="mb-2 flex justify-between text-xs font-medium text-white/90">
+                  <span>{content.seatLabel}</span>
+                  <span>
+                    {seatsFilled} / {seatsTotal}
+                  </span>
+                </div>
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/20">
+                  <div
+                    className="h-full rounded-full bg-amber-400"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
               </div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/20">
-                <div
-                  className="h-full rounded-full bg-amber-400"
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-            </div>
+            )}
 
             <Link
               href={buttonLink || "/signup"}

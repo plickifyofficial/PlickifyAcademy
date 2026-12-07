@@ -126,6 +126,11 @@ export default async function CoursesPage({
       initialCourses={items}
       initialQuery={initialQuery}
       stats={stats}
+      placeholders={{
+        students: Number(pageSettings.studentsPlaceholder ?? 150),
+        resources: Number(pageSettings.resourcesPlaceholder ?? 50),
+        rating: Number(pageSettings.ratingPlaceholder ?? 4.8),
+      }}
       categories={categories.map((c) => ({
         name: c.name,
         slug: c.slug,

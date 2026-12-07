@@ -11,12 +11,27 @@ export type LearnModule = {
 };
 
 export function WhatYouLearn({ modules }: { modules: LearnModule[] }) {
-  const [open, setOpen] = useState<string | null>(modules[0]?.id ?? null);
+  // All modules start expanded so every module title, lesson count and
+  // lesson title is present in the server-rendered HTML (M5: previously
+  // only the first module's lessons were visible; the rest were hidden
+  // behind accordions). Users can still collapse any module.
+  const [open, setOpen] = useState<Set<string>>(
+    () => new Set(modules.map((m) => m.id)),
+  );
+
+  function toggle(id: string) {
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
       {modules.map((mod) => {
-        const isOpen = open === mod.id;
+        const isOpen = open.has(mod.id);
         return (
           <div
             key={mod.id}
@@ -28,7 +43,7 @@ export function WhatYouLearn({ modules }: { modules: LearnModule[] }) {
             )}
           >
             <button
-              onClick={() => setOpen(isOpen ? null : mod.id)}
+              onClick={() => toggle(mod.id)}
               className="flex w-full items-start gap-4 p-5 text-left"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-lg font-extrabold text-white shadow-md shadow-brand-600/25">
